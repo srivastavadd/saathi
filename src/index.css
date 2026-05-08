@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html, body, #root {
+    height: 100%;
+    overscroll-behavior-y: contain;
+  }
+  body {
+    @apply bg-cream text-ink-warm font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Subtle warm gradient base — never feels flat */
+    background-image: linear-gradient(180deg, #FAF6EE 0%, #F6EFE1 100%);
+    background-attachment: fixed;
+    /* Slightly tighter letter-spacing globally — Apple-style restraint */
+    letter-spacing: -0.003em;
+  }
+  /* Native-feeling tap targets on mobile */
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* Premium focus rings — sage glow, no harsh blue */
+  button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(122, 138, 108, 0.25);
+    border-radius: 8px;
+  }
+  /* Selection */
+  ::selection {
+    background: rgba(122, 138, 108, 0.18);
+    color: inherit;
+  }
+  /* Hide scrollbars on inner scroll containers */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  /* Improve serif rendering */
+  .font-serif {
+    font-feature-settings: "kern" 1, "liga" 1, "dlig" 1;
+    font-optical-sizing: auto;
+  }
+}
+
+/* Respect reduce-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Premium pulse for the loading line in S04 */
+@keyframes calm-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleX(1); }
+  50% { opacity: 0.9; transform: scaleX(1.08); }
+}
+.animate-calm-pulse {
+  animation: calm-pulse 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center;
+}
